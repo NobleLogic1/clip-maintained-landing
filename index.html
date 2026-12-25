@@ -1,286 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark" />
-
-    <title>CLIP-API — Hosted Multimodal Embeddings | NobleLogic</title>
-    <meta name="description" content="Generate CLIP text and image embeddings without running a GPU. Simple HTTP API. Free tier available. Production-ready hosted CLIP by NobleLogic." />
-    <meta name="keywords" content="CLIP API, multimodal embeddings, image embeddings, text embeddings, hosted CLIP, NobleLogic" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://noblelogicllc.com/" />
-    <meta name="theme-color" content="#0a0a0a" />
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://noblelogicllc.com/" />
-    <meta property="og:title" content="CLIP-API — Hosted Multimodal Embeddings" />
-    <meta property="og:description" content="Generate CLIP text and image embeddings without running a GPU. Simple HTTP API. Free tier available." />
-    <meta property="og:image" content="https://noblelogicllc.com/og-image.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="CLIP-API — Hosted multimodal embeddings, no GPU required" />
-    <meta property="og:site_name" content="NobleLogic CLIP API" />
-    <meta property="og:locale" content="en_US" />
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://noblelogicllc.com/" />
-    <meta name="twitter:title" content="CLIP-API — Hosted Multimodal Embeddings" />
-    <meta name="twitter:description" content="Generate CLIP vectors with a single HTTP call. No GPU required." />
-    <meta name="twitter:image" content="https://noblelogicllc.com/og-image.jpg" />
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              bg: '#0a0a0a',
-              card: '#111111',
-              'card-alt': '#1a1a1a',
-              primary: '#6366f1',
-              'primary-dark': '#4f46e5',
-              'primary-light': '#818cf8',
-              secondary: '#22d3ee',
-              'secondary-dark': '#06b6d4',
-              fg: '#f4f4f5',
-              muted: '#71717a',
-              border: '#27272a',
-              success: '#22c55e',
-            },
-            fontFamily: {
-              display: ['Inter', 'system-ui', 'sans-serif'],
-              body: ['Inter', 'system-ui', 'sans-serif'],
-            },
-          },
-        },
-      };
-    </script>
-    <script src="https://unpkg.com/lucide@latest" defer></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    <style>
-      :root {
-        --bg: #0a0a0a; --card: #111111; --card-alt: #1a1a1a; --primary: #6366f1;
-        --primary-dark: #4f46e5; --primary-light: #818cf8; --secondary: #22d3ee;
-        --fg: #f4f4f5; --muted: #71717a; --border: #27272a; --success: #22c55e;
-      }
-      * { box-sizing: border-box; margin: 0; padding: 0; }
-      html { scroll-behavior: smooth; }
-      body {
-        font-family: 'Inter', system-ui, sans-serif;
-        background: var(--bg); color: var(--fg); line-height: 1.6;
-        -webkit-font-smoothing: antialiased; overflow-x: hidden;
-      }
-      .glass-nav {
-        background: rgba(10, 10, 10, 0.7); backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(39, 39, 42, 0.5);
-      }
-      .gradient-text {
-        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-        -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-      }
-      .hover-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
-      .hover-card:hover { transform: translateY(-4px); box-shadow: 0 0 40px rgba(99, 102, 241, 0.1); }
-      .pricing-glow {
-        box-shadow: 0 0 60px rgba(99, 102, 241, 0.15), 0 0 120px rgba(99, 102, 241, 0.05);
-        border-color: var(--primary) !important;
-      }
-      .fade-section { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
-      .fade-section.visible { opacity: 1; transform: translateY(0); }
-      .hero-badge {
-        display: inline-flex; align-items: center; gap: 8px; padding: 8px 20px;
-        border-radius: 9999px; border: 1px solid var(--primary);
-        background: rgba(99, 102, 241, 0.08); font-size: 0.875rem; font-weight: 500; color: var(--primary-light);
-      }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>NobleLogic LLC</title>
+  <meta name="description" content="NobleLogic LLC. The company home for the software we run, including Complaint Watch, Video Links Vault, and CLIP API." />
+  <meta name="author" content="NobleLogic LLC" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://noblelogicllc.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://noblelogicllc.com/" />
+  <meta property="og:title" content="NobleLogic LLC" />
+  <meta property="og:description" content="The company home for the software NobleLogic runs." />
+  <meta property="og:site_name" content="NobleLogic LLC" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --card: #111111;
+      --fg: #f4f4f5;
+      --muted: #a1a1aa;
+      --line: #27272a;
+      --primary: #818cf8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.5;
+    }
+    a { color: inherit; }
+    header, main, footer { width: min(960px, calc(100% - 32px)); margin: 0 auto; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+    .brand { font-weight: 700; letter-spacing: -0.03em; text-decoration: none; }
+    nav { display: flex; gap: 18px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 0.92rem; }
+    nav a:hover { color: var(--fg); }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.05; letter-spacing: -0.045em; margin: 28px 0 12px; }
+    .lede { max-width: 38rem; color: var(--muted); font-size: 1.05rem; margin: 0 0 36px; }
+    .grid { display: grid; gap: 14px; }
+    @media (min-width: 720px) { .grid { grid-template-columns: 1fr 1fr; } }
+    article {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .status { color: var(--primary); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    h2 { font-size: 1.25rem; letter-spacing: -0.03em; margin: 0; }
+    p { margin: 0; color: var(--muted); }
+    .open {
+      margin-top: auto;
+      padding-top: 14px;
+      color: var(--fg);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .open:hover { color: var(--primary); }
+    footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 22px 0 36px; color: var(--muted); font-size: 0.85rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    footer a { color: var(--muted); }
+  </style>
 </head>
-<body class="bg-bg text-fg" data-api-base="https://web-production-58f81.up.railway.app">
-
-    <header class="glass-nav fixed top-0 left-0 right-0 z-50">
-      <div class="max-w-7xl mx-auto flex items-center justify-between px-4 md:px-6 h-16">
-        <a href="#" class="flex items-center gap-2 shrink-0">
-          <span class="text-white font-bold text-lg tracking-tight">NobleLogic</span>
-          <span class="text-xs font-medium text-primary-light bg-primary/10 border border-primary/30 rounded-full px-2 py-0.5 hidden sm:inline-block">CLIP Maintained API</span>
-        </a>
-        <nav class="hidden md:flex items-center gap-8">
-          <a href="#pricing" class="text-sm text-muted hover:text-fg transition-colors">Pricing</a>
-          <a href="https://github.com/NobleLogic1/clip-api-public" target="_blank" rel="noopener" class="text-sm text-muted hover:text-fg transition-colors">GitHub</a>
-        </nav>
-        <button type="button" data-tier="free" class="pricing-cta hidden md:inline-flex text-sm bg-primary hover:bg-primary-dark text-white rounded-lg px-4 py-2 transition-colors font-medium">Try it free</button>
-      </div>
-    </header>
-
-    <main>
-      <section class="relative min-h-[70vh] flex flex-col items-center justify-center px-4 md:px-6 pt-24 pb-16">
-        <div class="relative z-10 max-w-4xl mx-auto text-center">
-          <div class="hero-badge mb-8">The Only Actively Maintained CLIP API</div>
-          <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.1] mb-6">
-            CLIP Embeddings.<br/>Production Ready.<br/><span class="gradient-text">Finally.</span>
-          </h1>
-          <p class="text-base sm:text-lg text-muted max-w-2xl mx-auto mb-6 leading-relaxed">
-            OpenAI's CLIP model — containerized, hosted, and actively maintained. No GPU. No setup.
-          </p>
-          <p class="text-sm text-muted mb-10">Build and test with a real API key — no credit card required.</p>
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button type="button" data-tier="free" class="pricing-cta inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white font-semibold rounded-xl px-8 py-3.5 transition-colors text-base">
-              Try it free — no credit card
-            </button>
-            <a href="#pricing" class="inline-flex items-center justify-center gap-2 border border-border hover:border-muted text-fg font-medium rounded-xl px-8 py-3.5 transition-colors text-base">
-              View pricing
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section id="pricing" class="fade-section py-20 md:py-28 px-4 md:px-6">
-        <div class="max-w-6xl mx-auto">
-          <div class="text-center mb-14">
-            <h2 class="text-3xl md:text-4xl font-bold mb-4">Simple, Transparent Pricing</h2>
-            <p class="text-muted max-w-xl mx-auto">Start free. Upgrade when you're ready for production.</p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-
-            <div class="hover-card bg-card border border-border rounded-2xl p-8 flex flex-col">
-              <h3 class="text-sm font-semibold uppercase tracking-wider text-muted mb-4">Free</h3>
-              <div class="mb-1"><span class="text-4xl font-extrabold text-fg">$0</span></div>
-              <p class="text-xs text-muted mb-2">9,000 API calls / month</p>
-              <p class="text-sm text-muted mb-6 leading-relaxed">Perfect for prototyping. Upgrade when you’re ready for production.</p>
-              <ul class="space-y-3 mb-8 flex-1">
-                <li class="flex items-start gap-2 text-sm text-muted">✓ Text & image embedding endpoints</li>
-                <li class="flex items-start gap-2 text-sm text-muted">✓ Email-verified real API key</li>
-                <li class="flex items-start gap-2 text-sm text-muted">✓ No credit card required</li>
-              </ul>
-              <button type="button" data-tier="free" class="pricing-cta w-full py-3 rounded-xl border border-border text-fg font-semibold hover:border-muted transition-colors text-sm">Try it free</button>
-              <p class="text-xs text-muted text-center mt-3">We’ll email you a verification link — then your key.</p>
-            </div>
-
-            <div class="hover-card bg-card border border-border rounded-2xl p-8 flex flex-col">
-              <h3 class="text-sm font-semibold uppercase tracking-wider text-muted mb-4">Developer</h3>
-              <div class="mb-1"><span class="text-4xl font-extrabold text-fg">$29</span><span class="text-muted text-sm">/month</span></div>
-              <p class="text-xs text-muted mb-6">500,000 API calls/month</p>
-              <ul class="space-y-3 mb-8 flex-1">
-                <li class="flex items-start gap-2 text-sm text-muted">✓ Text & image embedding endpoints</li>
-                <li class="flex items-start gap-2 text-sm text-muted">✓ Standard rate limits</li>
-                <li class="flex items-start gap-2 text-sm text-muted">✓ Community support</li>
-              </ul>
-              <button type="button" data-tier="developer" class="pricing-cta w-full py-3 rounded-xl border border-border text-fg font-semibold hover:border-muted transition-colors text-sm">Get Started</button>
-            </div>
-
-            <div class="hover-card pricing-glow bg-card border-2 border-primary rounded-2xl p-8 flex flex-col relative">
-              <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-white text-xs font-bold px-4 py-1 rounded-full">Most Popular</div>
-              <h3 class="text-sm font-semibold uppercase tracking-wider text-primary-light mb-4">Professional</h3>
-              <div class="mb-1"><span class="text-4xl font-extrabold text-fg">$99</span><span class="text-muted text-sm">/month</span></div>
-              <p class="text-xs text-muted mb-6">2,500,000 API calls/month</p>
-              <ul class="space-y-3 mb-8 flex-1">
-                <li class="flex items-start gap-2 text-sm text-muted">✓ Everything in Developer</li>
-                <li class="flex items-start gap-2 text-sm text-muted">✓ 99.5% uptime SLA</li>
-                <li class="flex items-start gap-2 text-sm text-muted">✓ Priority queue + email support</li>
-              </ul>
-              <button type="button" data-tier="professional" class="pricing-cta w-full py-3 rounded-xl bg-primary hover:bg-primary-dark text-white font-semibold transition-colors text-sm">Get Started</button>
-            </div>
-
-            <div class="hover-card bg-card border border-border rounded-2xl p-8 flex flex-col">
-              <h3 class="text-sm font-semibold uppercase tracking-wider text-muted mb-4">Enterprise</h3>
-              <div class="mb-1"><span class="text-4xl font-extrabold text-fg">$299</span><span class="text-muted text-sm">/month</span></div>
-              <p class="text-xs text-muted mb-6">10,000,000 API calls/month</p>
-              <ul class="space-y-3 mb-8 flex-1">
-                <li class="flex items-start gap-2 text-sm text-muted">✓ Everything in Professional</li>
-                <li class="flex items-start gap-2 text-sm text-muted">✓ 99.9% uptime SLA</li>
-                <li class="flex items-start gap-2 text-sm text-muted">✓ Dedicated support</li>
-              </ul>
-              <button type="button" data-tier="enterprise" class="pricing-cta w-full py-3 rounded-xl border border-border text-fg font-semibold hover:border-muted transition-colors text-sm">Get Started</button>
-            </div>
-
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="border-t border-border py-10 px-4 text-center">
-      <p class="text-xs text-muted">© 2026 NobleLogic LLC — Fort Pierce, FL</p>
-    </footer>
-
-    <script>
-      const API_BASE = document.body.getAttribute('data-api-base') || 'https://web-production-58f81.up.railway.app';
-
-      document.querySelectorAll('.pricing-cta').forEach(function(btn) {
-        btn.addEventListener('click', async function() {
-          var tier = btn.getAttribute('data-tier');
-          if (!tier) return;
-
-          var originalText = btn.textContent;
-          btn.disabled = true;
-          btn.textContent = 'Loading...';
-
-          try {
-            if (tier === 'free') {
-              var email = prompt('Enter your email — we will send a verification link:');
-              if (!email || email.indexOf('@') === -1) {
-                alert('A valid email is required.');
-                return;
-              }
-
-              var freeResp = await fetch(API_BASE + '/billing/free-key', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: email.trim() })
-              });
-
-              var freeData = await freeResp.json().catch(function() { return {}; });
-
-              if (!freeResp.ok) {
-                throw new Error(freeData.detail || 'Failed to start free key signup');
-              }
-
-              if (freeData.status === 'already_exists') {
-                alert(freeData.message || 'You already have a free key for this email.');
-              } else {
-                alert(
-                  'Check your inbox at ' + email.trim() + '\n\n' +
-                  'Click the verification link to activate your free API key.\n' +
-                  'The link expires in 1 hour.'
-                );
-              }
-              return;
-            }
-
-            var response = await fetch(API_BASE + '/billing/checkout', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ tier: tier })
-            });
-
-            if (!response.ok) throw new Error('Checkout request failed');
-            var data = await response.json();
-            if (data && data.checkout_url) {
-              window.location.href = data.checkout_url;
-              return;
-            }
-            alert('Could not start checkout. Please try again or contact support.');
-          } catch (err) {
-            console.error(err);
-            alert(err.message || 'Something went wrong. Please try again.');
-          } finally {
-            btn.disabled = false;
-            btn.textContent = originalText;
-          }
-        });
-      });
-
-      function checkFadeSections() {
-        document.querySelectorAll('.fade-section').forEach(function(section) {
-          var rect = section.getBoundingClientRect();
-          if (rect.top < window.innerHeight - 80) section.classList.add('visible');
-        });
-      }
-      window.addEventListener('scroll', checkFadeSections, { passive: true });
-      window.addEventListener('load', checkFadeSections);
-      checkFadeSections();
-    </script>
+<body>
+  <header>
+    <a class="brand" href="/">NobleLogic LLC</a>
+    <nav>
+      <a href="#products">Products</a>
+      <a href="mailto:mark@noblelogicllc.com">Contact</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Software we run.</h1>
+    <p class="lede">NobleLogic LLC builds and operates its own products. This is the company page. Each product below is live and opens on its own site.</p>
+    <section class="grid" id="products">
+      <article>
+        <span class="status">Live</span>
+        <h2>Complaint Watch</h2>
+        <p>CFPB complaint monitoring for a company and its peers. Dashboards, a sample report, and paid plans are open.</p>
+        <a class="open" href="https://complaint-watch.vercel.app">Open Complaint Watch</a>
+      </article>
+      <article>
+        <span class="status">Live</span>
+        <h2>Video Links Vault</h2>
+        <p>Save a video link and play it on the site. Public pages stay clean.</p>
+        <a class="open" href="https://www.videolinksvault.com">Open Video Links Vault</a>
+      </article>
+      <article>
+        <span class="status">Live</span>
+        <h2>CLIP API</h2>
+        <p>Hosted CLIP embeddings over HTTP. The product page, pricing, and key signup stay on this domain.</p>
+        <a class="open" href="/clip/">Open CLIP API</a>
+      </article>
+      <article>
+        <span class="status">Live</span>
+        <h2>Eupheme</h2>
+        <p>Paste a line. It names the tone and writes three ways to say the same thing.</p>
+        <a class="open" href="https://noblelogic1.github.io">Open Eupheme</a>
+      </article>
+      <article>
+        <span class="status">Live</span>
+        <h2>Power to the Public</h2>
+        <p>A separate consumer site about public power. It is not part of Complaint Watch.</p>
+        <a class="open" href="https://powertothepublic.org">Open Power to the Public</a>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <span>© 2026 NobleLogic LLC. Florida.</span>
+    <a href="mailto:mark@noblelogicllc.com">mark@noblelogicllc.com</a>
+  </footer>
 </body>
 </html>
